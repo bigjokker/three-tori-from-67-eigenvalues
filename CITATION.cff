@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper title and version. For simultaneous indices, also cite the placement companion."
+title: "Three isospectral flat tori from 67 eigenvalues"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For each of 477 registered spectra the first 67 positive Laplace eigenvalues force exactly three isometry classes among all real four-dimensional flat tori. A rival agrees through 66 in one case. We determine sharp bounds with and without volume in three examples, including a varying family. The companion counts simultaneous placements of the three frequency lattices. AI systems assisted with this work. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "inverse spectral geometry"
+  - "isospectral lattices"
+  - "positive definite quadratic forms"
+  - "lattice intersections"
+preferred-citation:
+  type: unpublished
+  title: "Three isospectral flat tori from 67 eigenvalues"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

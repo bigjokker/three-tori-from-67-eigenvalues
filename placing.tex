@@ -1,0 +1,580 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Placing three isospectral lattices at once},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Placing three isospectral lattices at once\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.15}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\prog}[1]{\texttt{#1.py}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\row}[1]{\begin{smallmatrix}#1\end{smallmatrix}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Placing three isospectral lattices at once\par}
+\vspace{10pt}
+{\large bigjokker\par}
+\vspace{5pt}
+{\small Companion to \emph{Three isospectral flat tori from 67 eigenvalues}\\
+Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+Each pair in a particular triple of four-dimensional lattices
+can meet in index seven. Yet no placement realizes all three
+sevens. Index nine works on all three edges. To minimize the
+index of the common intersection one should use elevens instead.
+We determine the tradeoff between common intersection and common
+sum in this example. For a second, continuously varying family
+we count the simultaneous placements at every index under a
+rational independence hypothesis. Even there a possible index
+on every edge need not work for the triangle.
+\end{abstract}
+
+\section{Three indices and two more}
+
+Place three named lattices $L_0,L_1,L_2$ of equal covolume in
+one Euclidean space by linear isometries, with finite indices
+\[
+     d_{ij}=[L_i:L_i\cap L_j]=[L_j:L_i\cap L_j].
+\]
+Identify two placements if a single ambient isometry carries each
+lattice to the corresponding lattice in the other placement.
+No chosen basis or map presenting an image is recorded.
+
+Let $K=\bigcap L_i$ and $H=\sum L_i$. Put
+\[
+             \ell=[L_i:K],\qquad h=[H:L_i].
+\]
+These numbers are independent of $i$. Each $d_{ij}$ divides
+both, since $[L_i+L_j:L_i]=d_{ij}$. The common indices may be
+larger. For example, a triangle with three nines in our opening
+example has $\ell=h=27$.
+
+Sections~\ref{examples}--\ref{second} settle two individual
+triples from the main paper. From Section~\ref{graphs} on, the
+count is a formula in the prescribed indices.
+
+\pg
+\section{The triple with determinant \texorpdfstring{$682^2$}{682 squared}}\label{examples}
+
+Name the three lattices $A,B,C$ in this order of Gram matrices.
+\[
+ \m{\row{22&7&-4&-9\\7&26&-5&-6\\-4&-5&30&-7\\-9&-6&-7&38}}\quad
+ \m{\row{22&1&4&7\\1&26&9&-4\\4&9&30&1\\7&-4&1&34}}\quad
+ \m{\row{22&-9&-3&-1\\-9&26&-7&-6\\-3&-7&34&15\\-1&-6&15&38}}.
+\]
+These are the frequency lattices of group 422 in the main
+paper~\cite{main}, taken from the register~\cite{register}. It proves equality of all three length lists and exact
+recovery from 67 positive entries. The argument about indices
+uses only the matrices.
+
+\begin{thm}\label{trade}
+Each pair has least index seven. The least possible maximum
+edge index is nine, attained in exactly twelve placements.
+The componentwise minimal pairs $(\ell,h)$ are exactly
+\[
+\begin{array}{rrcr}
+\toprule
+\ell&h&\text{Edge indices}&\text{Placements}\\
+\midrule
+11&121&11,11,11&32\\
+27&27&9,9,9&12\\
+121&11&11,11,11&32\\
+\bottomrule
+\end{array}
+\]
+In fact if either common index is 11 or 27, the table gives all
+possibilities, including the stated counts.
+\end{thm}
+
+Thus the least possible value of $\max(\ell,h)$ is 27.
+Once attention shifts to the lower index alone its minimum is
+11. The choice of objective changes which placement one wants.
+
+\op{The dual symmetry} Dualizing interchanges lower and upper
+indices and leaves edge indices unchanged. Here scaling all
+dual lattices by $\sqrt{682}$ gives a bijection back to the same
+problem. Indeed if $J_s$ is the matrix with anti-diagonal
+$(-1,s,-s,1)$ and other entries zero, then in order $s=-1,1,-1$
+\[
+             J_s^t(682\,G^{-1})J_s=G .
+\]
+We can therefore focus on small $\ell$ without any assumption
+on $h$.
+
+\pg
+\section{How to enumerate placements}\label{enumerate}
+
+Use coordinates in $A$. For a placement of $B$ with index $d$,
+we have $dB\subset A$. Thus there is an integral matrix $P$ with
+\[
+             B=(P/d)\Z^4,\qquad P^tG_A P=d^2G_B .
+\]
+Choose its columns in order with the indicated squared sizes,
+testing pairings with earlier columns. Column $j$ has squared
+size $n=d^2(G_B)_{jj}$, and $x_i^2\le n(G_A^{-1})_{ii}$ by
+Cauchy--Schwarz. This is a complete finite box calculation.
+The same procedure applies with any other choice of anchor.
+
+\op{Testing the actual index} For an arbitrary denominator $d$,
+adjoin the columns of $P$ to those of $dI$. If the resulting
+integer lattice has index $g$ in $\Z^4$, then $d^4/g$ is the
+order generated modulo $d$, hence the edge index. Compute $g$
+by integer elimination or the gcd of the maximal minors. It is
+important to test this order even when the denominator is
+minimal.
+
+If $B,C$ have maps $P/d,R/d$ with a common denominator, the
+same test on all columns gives $h$. In coordinates of $B$ the
+map of $C$ is $P^{-1}R$, which gives the opposite edge.
+For $\ell$ use the sum test on the inverse transposes. Indeed
+in dual bases the Euclidean dual operation on maps is inverse
+transpose, and $(B+C)^*=B^*\cap C^*$. Applying this identity
+again gives the rule for intersections.
+
+\op{Removing repetitions} At denominator and index one the three
+self tests yield only $\pm I$ and the three cross tests are empty.
+Thus the classes are distinct. Counting images in a fixed anchor
+requires only removing global negation from each presenting map,
+say by taking the first nonzero entry in its first column positive.
+The anchor stabilizer fixes each such lattice as a set.
+
+The program \prog{exceptional} implements the column tests.
+The shared integer operations are in \prog{indices}.
+
+\pg
+\section{The small indices}\label{table}
+
+Here are all nonempty rows through index 11. A row counts the
+placements whose actual edge index is $d$, found with the test of
+page~\pageref{enumerate}. A map with denominator $d$ but a larger
+order is counted at that order. The first three
+counts use the three edges separately. In the right column both
+edges from $A$ have index $d$. A subscript is the number of
+placements giving $(d_{BC},\ell,h)$.
+\[
+\begin{array}{r|rrr|l}
+\toprule
+d&AB&AC&BC&(d_{BC},\ell,h)\\
+\midrule
+7&1&1&2&(49,49,49)_1\\
+9&8&8&6&(9,27,27)_{12},\ (81,81,81)_{52}\\
+11&16&16&12&(11,11,121)_{32},\ (11,121,11)_{32},\\
+&&&& (121,121,121)_{192}\\
+\bottomrule
+\end{array}
+\]
+For an anchor seven and an anchor nine in either order the
+opposite index is 63 in all eight choices for that order.
+One can also see this by splitting into prime parts. At seven,
+the anchor and the lattice at index nine locally coincide.
+At three the reverse holds, and at every other prime all agree.
+This proves the edge assertions of Theorem~\ref{trade}.
+
+\op{Even indices} The values of $G_A[x]$ modulo eight on integer
+vectors having an odd coordinate are precisely $2,4,6$. Test the
+240 such residues modulo four. If an edge at $A$ had even index,
+one could take an element of order two in the other lattice
+modulo its intersection with $A$. It would have form $x/2$
+with $x$ as above. But every squared size in the other lattice
+is even, a contradiction. Now $A/K$ embeds in the product
+of the two edge quotients at $A$. Hence $\ell$ is odd.
+
+\op{What remains} Each edge divides $\ell$ and is at least
+seven. For $\ell=7,9,11$ each edge must equal $\ell$, so the
+table settles these cases. This includes the exact count for
+$\ell=11$. The next step rules out the intervening odds below
+27 without enumerating maps through 27.
+
+\pg
+\section{An obstruction at an odd prime}\label{disc}
+
+Let $p$ be odd with $p\nmid682$. Let $m>1$ be the $p$-part of
+$\ell$. In the $p$-part of $K^*/K$ the three member quotients
+give subgroups $X,Y,Z$ of order $m$. They are isotropic for
+the bilinear pairing modulo one, since every member is integral.
+The ambient group has order $m^2$ by the determinant formula.
+Its pairing is nondegenerate, since the dual of the dual is $K$.
+
+Suppose $m\mid d_{AB}$. Then $X\cap Y=0$, since
+$[A\cap B:K]=\ell/d_{AB}$. Thus the ambient group is
+$X\oplus Y$, with the two factors paired perfectly. If $X$
+is cyclic then $Y$ is too, and
+\[
+            (d_{BC})_p\,(d_{AC})_p\le m,                 \tag{1}
+\]
+where $(d)_p$ is the $p$-part.
+
+Indeed the projections of $Z$ to $X$ and $Y$ have these orders
+by their kernels. There is an element projecting to generators
+of both images. For each nontrivial image, failure to generate
+is a proper subgroup condition. Two proper subgroups cannot
+cover a group. In generators pairing to $1/m$, a vector with
+projection orders $p^i,p^j$ for $i+j>v_p(m)$ has self-pairing
+twice a unit divided by $p^{i+j-v_p(m)}$, nonzero modulo one.
+This proves (1). The order $m^2$ uses $p\nmid682$, and this
+hypothesis cannot be dropped: at $p=11$ the row $d=11$ on
+page~\pageref{table} has three edges 11 with $\ell=11$, which (1)
+would forbid.
+
+\op{Applying the obstruction}
+These exclusions concern the common index $\ell$, not single
+edges. Edges of index nine, for example, also occur with $\ell=81$
+(page~\pageref{table}). If $\ell$ is prime between 13 and 23, all three indices equal
+$\ell$ and (1) fails. For 15 use $p=5$ and for 21 use $p=7$.
+In either case each divisor of $\ell$ at least seven contains
+that prime, again impossible. For 25 all edges have index 25.
+If $X$ is cyclic, use (1). Otherwise $X$ and $Y$ both have
+exponent five, so $5B\subset A$. The finite test of
+Section~\ref{enumerate} with denominator five and order 25 gives
+respectively $0,0,3$ maps up to sign on $AB,AC,BC$, excluding
+this case too.
+
+\pg
+\section{The boundary at 27 and a contrast}\label{second}
+
+For $\ell=27$ all three edges have index nine or 27.
+If the $AB$ edge has index 27, then $X$ is noncyclic by (1)
+at three, since $9^2>27$. Thus $Y$ too has exponent dividing
+nine, so $9B\subset A$. The denominator-nine test of order 27
+has counts $0,0,2$ on $AB,AC,BC$. This excludes index 27 on
+either edge at $A$. Both edges there have index nine. In the
+table on page~\pageref{table} just twelve choices have $\ell=27$,
+all with $h=27$. Duality now proves Theorem~\ref{trade}.
+Every pair with both indices at least 27 is dominated by or
+equals $(27,27)$.
+
+\op{The other triple} Take group 459 in the order of the main
+paper. Its Grams are
+\[
+ \m{\row{22&1&-1&6\\1&26&-10&1\\-1&-10&38&1\\6&1&1&42}}\quad
+ \m{\row{22&5&10&1\\5&26&9&10\\10&9&42&-5\\1&10&-5&46}}\quad
+ \m{\row{22&-2&9&5\\-2&26&-1&-11\\9&-1&38&-1\\5&-11&-1&46}}.
+\]
+Here the determinant is $886^2$. The same column method again
+gives just $\pm I$ at each self test. Its only nonempty cross
+rows through nine are
+\[
+\begin{array}{r|rrr|l}
+d&AB&AC&BC&(d_{BC},\ell,h)\\
+\hline
+3&2&2&0&(9,9,9)_4\\
+9&8&8&4&(81,81,81)_{64}
+\end{array}
+\]
+A three and a nine at $A$ give $(27,27,27)$ in each of the
+sixteen choices in either order. Thus the three separate minima
+$3,3,9$ occur simultaneously, in exactly four placements. These
+are all the placements minimizing the largest edge. They also
+give the unique componentwise minimum $(9,9)$, since every
+placement must accommodate the $BC$ edge.
+
+The two examples have the same least possible maximum edge
+index. Only the second realizes its three edge minima together.
+
+\pg
+\section{A family with a formula at every index}\label{graphs}
+
+Take $\omega^2=\omega-1$ with positive imaginary part and
+$\E=\Z[\omega]$. Use coordinates in the basis $1,\omega$.
+The remaining sections use
+\[
+     A=|u|^2,\quad B=2\operatorname{Re}(\bar u v),\quad C=|v|^2,
+     \qquad Q=aA+bB+cC
+\]
+on $\E^2$, with $a,c>0$, $ac>b^2$. The same letters $A,B,C$
+now denote forms. Let $L_i$ consist of $v=T_i u$ modulo three for
+\[
+ T_0=\m{0&1\\-1&0},\qquad
+ T_1=\m{1&1\\1&0},\qquad
+ T_2=\m{-1&1\\1&0}.
+\]
+Throughout Sections~\ref{graphs}--\ref{ranges}, $a,b,c$ are
+linearly independent over the rationals. We give the answer for
+these actual metrics, then discuss dependent parameters.
+
+\begin{thm}\label{formula}
+Let $a,b,c$ be linearly independent over $\QQ$. These three
+lattices exhaust the real classes with this length
+list. In a simultaneous placement the edge indices have the form
+\[
+       d_{ij}=b_{ij}m_{ij}^2,\qquad b_{ij}\in\{3,9\},
+\]
+where $m_{ij}$ is supported on primes $q\equiv1\bmod3$, allowing
+one. All and only the following choices occur.
+\begin{enumerate}
+\item The three $b_{ij}$ are $3,3,3$ or $9,9,9$ or a permutation
+of $9,3,3$.
+\item For each $q$ the largest of the three $v_q(m_{ij})$ equals
+the sum of the other two.
+\end{enumerate}
+For fixed allowed choices put $M=\operatorname{lcm}_{i<j}m_{ij}$.
+Multiply the counts on page~\pageref{triangles} by $2^{\nu(M)}$,
+where $\nu$ counts distinct prime divisors. Multiply the two
+common indices on that page by $M^2$. A count by edges alone adds
+the rows with the same edges, for instance $4+4=8$ for $3,3,3$.
+\end{thm}
+
+In particular each edge separately allows 147, yet no triangle
+has all three edges of index 147. The exponent one at seven
+would have to be the sum of two ones.
+
+For example, edges $(d_{01},d_{02},d_{12})=(147,147,3)$ have
+$b_{ij}=3,3,3$ and $m_{ij}=7,7,1$. At seven the exponents $1,1,0$
+satisfy the rule, and $M=7$. The two rows $(3,3,3)$ on
+page~\pageref{triangles} give $2(4+4)=16$ placements, eight with
+$(\ell,h)=(147,441)$ and eight with $(441,147)$. The JSON output of
+\prog{placements} lists these counts under the exponents $(1,0)$.
+
+\pg
+\section{Why the three are the entire set}\label{transfer}
+
+The main paper proves that the three lattices have identical
+multisets of labels $(A,B,C)$. They are distinct at independent
+parameters. Indeed a rational map preserving $Q$ preserves all
+three forms by independence. It therefore preserves the two
+coordinate planes separately and acts on them by the same
+orthogonal transformation, by the mixed form. A map carrying one
+of these lattices to another is rational since both have integral
+bases of full rank in the ambient coordinates. The projections of
+both members onto the first plane equal $\E$, so the transformation
+preserves $\E$. Reducing modulo three would conjugate two matrices
+of different traces.
+
+Let a real rival have the entire same list. Each of its squared
+lengths determines its label uniquely. These three labels are
+rational quadratic forms in an arbitrary lattice basis. In fact
+define such forms by polarization on the basis vectors and
+their pairwise sums. Their weighted sum is the original Gram by
+construction. On every integer vector independence forces the
+three values to be the assigned labels.
+
+\op{Specializing} Replace $(a,b,c)$ by $(R^2,R,R^2+1)$ with
+$R=128$. In the notation of the main paper this is the corner
+$(\alpha,\beta,\gamma)=(128^2,128,1)$ of its closed family, where
+$\alpha=128\beta$ and $\beta=128\gamma$, so the main paper applies.
+This gives the same list as the three specialized graphs.
+The rational form obtained is positive definite. All nonzero
+integer vectors have positive size, excluding a negative real
+direction by density and a singular rational form by its
+rational kernel. The main paper at entry 41 gives a lattice
+isometry from one of the three graphs to this specialization.
+
+This isometry respects the original labels. Test $3e_i$ and
+$3(e_i+e_j)$ in the standard graph coordinates. These ten vectors
+belong to the graph, with $S=A+C\le27$. Their images have $S\le27$,
+from $(R^2-R)S\le Q_R$, the upper bound $27(R^2+R+1)$ on the test
+sizes and $27(R^2+R+1)<27.5(R^2-R)$. Since $|B|,C\le S$, equality
+of $R^2 S+R B+C$ forces equality of $C$, then $B$, then $S$
+by reduction modulo $R$. Polarization now gives equality of
+the three forms, so the same map works at the original parameters.
+This proves exhaustion among all real rivals.
+
+\pg
+\section{The local calculation at three}\label{triangles}
+
+Fix $L_0$. At three we shall have six graph choices for each of
+the other two members. First we count them. For each trace
+there are six matrices over $\F$ with irreducible characteristic
+polynomial. Their graphs contain every ordered basis of $\F^2$
+exactly once, since prescribing $Tx=y$ for a basis $x,y$ fixes
+$Ty$ by the unique irreducible polynomial of the given trace.
+
+Write $T=\mu I+J$ with $2\mu=\tr T$. Then $J^2=-I$.
+The six choices of $J$ are the following three matrices
+and their negatives.
+\[
+ \m{0&1\\-1&0},\qquad \m{1&1\\1&-1},\qquad
+ \m{1&-1\\-1&-1}.
+\]
+Call each opposite pair an axis. The three representatives
+anticommute. For two different traces the graphs meet in
+a line precisely at different axes. Indeed at one axis the
+difference is invertible in $\F[J]$. At different axes
+$(J-J')^2=I$ with trace zero, so subtracting the operators
+gives rank one. A graph plane has dimension two. Thus this
+intersection test gives index three for different axes, nine
+otherwise. Here is the resulting table, all entries local at three.
+\[
+\begin{array}{crrr}
+\toprule
+ (b_{01},b_{02},b_{12})&\ell_3&h_3&\text{Count}\\
+\midrule
+(3,3,3)&3&9&4\\
+(3,3,3)&9&3&4\\
+(9,3,3)\ \text{in a specified order}&9&9&8\\
+(9,9,9)&9&9&4\\
+\bottomrule
+\end{array}
+\]
+At least one nine makes the common intersection zero modulo
+three and the common sum full. For three threes the axes are
+distinct, giving eight choices. Each projective point of the
+fixed plane specifies the other two planes uniquely. This gives
+four choices with common line. The next page explains the split
+of the eight and the passage to global placements.
+
+\pg
+\section{Rational isometries and split primes}\label{split}
+
+The four common-line choices span the whole space. In a basis
+$x,y$ at the shared point $Tx=y$, the three vectors $Ty$ have
+coordinates $(-\det T,\tr T)$ equal to $(-1,0),(1,1),(1,-1)$.
+These are not collinear. Taking differences of the three graph
+vectors $(y,Ty)$ therefore gives the entire second plane.
+Dually, four hyperplanes contain the fixed graph. An equation
+$\lambda x+\rho y=0$ of such a hyperplane has independent rows
+$\lambda=-\rho T_0,\rho$. The basis argument on transposes
+gives one graph for each trace inside that hyperplane. These
+are the remaining four choices.
+
+A commensurate image is given by a rational map, so as on
+page~\pageref{transfer} both planes carry the same orthogonal
+map. Such a map on $\QQ(\omega)$ is multiplication by a norm-one
+element, possibly after conjugation. Indeed its value at 1
+determines it up to orientation. Factor that element in $\E$,
+which is norm Euclidean by nearest-point rounding. Only primes
+$q\equiv1\bmod3$ split, by the test for a nontrivial cube root
+of unity for $q\ne3$. The prime three ramifies. The valuations
+at nonsplit primes vanish by norm one. Fix a factor $\pi_q$
+of each split prime. The multiplier is uniquely, up to a unit,
+\[
+           \prod_{q\equiv1\bmod3}(\pi_q/\bar\pi_q)^{e_q}
+\]
+with finitely supported integer exponents.
+
+Modulo three each factor acts by a unit. All six residue units
+are images of the six units of $\E$. With either orientation
+available these give precisely six graph positions per trace.
+Indeed modulo $\pm I$ the symmetries of $\E$ act on the three
+nonisotropic lines as the full permutation group. A map commuting
+with $T$ and preserving the isotropic line is scalar, by taking
+$x$ on the line and using the basis $x,Tx$. Thus all six choices
+occur independently of the split exponents. Only $\pm I$
+stabilize the fixed lattice. In particular no further quotient
+of the count is needed.
+
+\pg
+\section{A distance problem on the integer line}\label{ranges}
+
+At a split prime $q$, the two factors of
+$\E\otimes\Z_q$ are copies of $\Z_q$. The graph condition has
+disappeared there. The two rank-two factors of member $i$
+are scaled by $q^{e_{i,q}}$ and $q^{-e_{i,q}}$, respectively,
+where $e_{0,q}=0$. The intersection uses the larger exponent
+on each factor and the sum the smaller. Consequently the local
+edge index is $q^{2|e_{i,q}-e_{j,q}|}$. The local parts of both
+$\ell$ and $h$ equal $q^{2k}$ where $k$ is the range of the
+three exponents.
+
+Thus at each prime three prescribed distances must be realized
+on the integer line. Ordering the three points proves the
+largest-distance condition of Theorem~\ref{formula}. Conversely
+put the points in that order at the prescribed gaps and translate
+the first labelled point to zero. There are precisely two choices,
+related by negation, when $k>0$, even when two points coincide.
+When $k=0$ there is one. Choices at different primes give distinct
+lattice images by the local description. Multiplying the prime
+parts proves the formula.
+
+\op{Some consequences} Each pair separately admits $3m^2$ in
+$4\cdot2^{\nu(m)}$ ways and $9m^2$ in $2\cdot2^{\nu(m)}$ ways,
+for $m$ supported on the split primes. Only three and nine
+occur on all three edges simultaneously with equal indices.
+They give respectively eight and four placements.
+
+Fixing just the common indices gives another short formula.
+After dividing by $M^2$, the pairs $(3,9),(9,3),(9,9)$ have
+respectively $4,4,28$ choices at three. Multiply each count by
+\[
+                        \prod_{q^k\parallel M}6k .
+\]
+Indeed the number of labelled triples of integers of range
+$k>0$, up to translation, is
+$(k+1)^3-2k^3+(k-1)^3=6k$, by requiring both endpoints of
+$[0,k]$ to occur. The split part $M$ is read from either of
+the two prescribed indices.
+
+\pg
+\section{A bounded statement at dependent parameters}\label{bound}
+
+Every construction above also works at any positive specialization
+of $Q$. For a full count, additional isometries at dependent
+parameters must be taken into account. We give a range where
+the classification remains exact, including at integral weights.
+
+\begin{prop}
+Fix $D\ge1$. Let $(a,b,c)=(\alpha,\beta,\alpha+\gamma)$ with
+$\gamma>0$ and
+\[
+      \alpha/\beta,\ \beta/\gamma\ \ge\ \max(128,10D^2).
+\]
+The counts of Theorem~\ref{formula} hold for all placements with
+both edges at $L_0$ at most $D$. The main paper still gives
+the three classes from 41 entries without any index restriction.
+\end{prop}
+\begin{proof}
+If $T$ places $L_j$ at index $d\le D$ with $L_0$, then
+$dT L_j\subset L_0$. The vector $3d T e_i$ lies in $\E^2$
+for each standard basis vector $e_i$. Its size is that of
+$3d e_i$, so its leading label satisfies
+\[
+       S\le 9d^2\,\frac{\alpha+\gamma}{\alpha-\beta}<9.1D^2 .
+\]
+For the original vector $B=0$. The absolute difference in $B$
+labels and that in $C$ labels are each bounded by $9.1D^2$.
+Thus the last two terms in the difference of sizes contribute
+less than $\alpha$ in absolute value, forcing the same $S$.
+Then the $C$ term contributes less than $\beta$, forcing the
+same $B,C$. It follows that $T$ preserves the two coordinate
+planes and acts orthogonally on each. Since $\beta\ne0$ the
+two actions agree. This also applies at index one to the
+anchor stabilizer. The preceding count is now exact.
+\end{proof}
+
+\op{Reproduction} Run \texttt{python -I -B placements.py}
+for the 36 local choices and tests using seven and thirteen,
+and \texttt{python -I -B exceptional.py} for the two individual
+triples. Both use only the Python standard library.
+
+\op{Assistance and review} AI systems assisted with the
+mathematics, programming, writing and internal checks.
+This edition has no independent human referee report.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{main}
+bigjokker. \emph{Three isospectral flat tori from 67 eigenvalues}.
+Version 1.0.0, main article in this archive, \texttt{paper.pdf}.
+\bibitem{register}
+bigjokker. \emph{Rank-four isospectral census: exact two-class
+fibres for 909 named spectra}. Register and preprint, version
+2026-12-11. \doi{10.5281/zenodo.25095734}.
+\end{thebibliography}
+\end{document}

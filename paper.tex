@@ -1,0 +1,1238 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Three isospectral flat tori from 67 eigenvalues},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Three isospectral flat tori from 67 eigenvalues\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.15}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\E}{\mathcal E}
+\newcommand{\prog}[1]{\texttt{#1.py}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\row}[1]{\begin{smallmatrix}#1\end{smallmatrix}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Three isospectral flat tori from 67 eigenvalues\par}
+\vspace{10pt}
+{\large bigjokker\par}
+\vspace{5pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+A register of four-dimensional flat tori contains 477 lists shared
+by three different shapes. We prove that each list belongs to exactly
+three shapes, even if only the first 67 positive eigenvalues are given.
+The rivals range over all real flat metrics in dimension four, with no
+prescribed volume. The bound is sharp for the register. We give the
+last rival and explain why no intermediate real choices escape the
+calculation. For three examples, including a family with continuously
+varying parameters, we find the exact effect of knowing the volume.
+A companion determines how the three frequency lattices can be placed
+in one Euclidean space.
+\end{abstract}
+
+\section{Which list, and which tori?}
+
+Use the Laplacian on functions with nonnegative spectrum. Delete
+zero, keep multiplicities and divide every entry by $4\pi^2$.
+For a Euclidean lattice $L$ the list on $\R^4/L^*$ is then
+\[
+           \mathcal L(L)=\operatorname{sort}\{G[x]:0\ne x\in\Z^4\},
+    \qquad G[x]=x^tGx,
+\]
+where $G$ is the Gram matrix of a basis of $L$. This follows by
+using the Fourier characters. An isometry lifts to a Euclidean
+isometry, so the problem is to recover $G$ up to $G\mapsto U^t G U$,
+$U\in\GL_4(\Z)$. We call $L$ the frequency lattice. The volume of
+the torus is $(\det G)^{-1/2}$. See~\cite{NRR} for background.
+
+The ten files of the register~\cite{register} group 5,189 matrices
+into 1,879 pairs and 477 triples. We use the triples as our inputs.
+We keep two questions separate. How many entries identify which of
+the 477 lists is being played? Given those entries and no promise of
+membership in the register, which tori could be playing them?
+
+The answers are far apart. Under the promise that the list is one
+of the 477, seven entries tell which one, even after rescaling
+(page~\pageref{main}). Without it every real flat metric is a rival.
+For group 422 the Gram matrix on page~\pageref{receipt} agrees with
+the three members through entry 66, although its volume is different.
+One can confirm this by hand, listing the integer vectors of squared
+length at most 100 for both matrices with $x_i^2\le100\,(G^{-1})_{ii}$.
+Theorem~\ref{main} shows that 67 entries always suffice.
+
+\pg
+\section{Sharp bounds}
+
+\begin{thm}\label{main}
+For any of the 477 triples the first 67 positive eigenvalues
+determine exactly three isometry classes of flat four-tori.
+Those classes have identical full spectra. Sixty-six entries are
+insufficient in one example. For the restricted task of distinguishing
+the 477 lists from one another the sharp bound is seven, even if the
+lists are independently rescaled.
+\end{thm}
+
+For example, each of the groups starting at IDs 422 and 757 begins
+with the three pairs $22,26,30$. Their next values are $34$ and $36$.
+The counts of distinct lists within the register are
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Positive entries}&1&3&5&7\\
+\midrule
+\text{Given scale}&267&458&474&477\\
+\text{Divide by first entry}&1&453&473&477\\
+\bottomrule
+\end{array}
+\]
+The main bound of 67 allows any specified common scaling too, by
+rescaling the competing metric. It concerns exactly the recorded
+inputs. We make no assertion that every triple occurs in the data.
+
+\begin{thm}\label{stages}
+For the following lists the three least numbers of positive entries
+are as shown. In each column the rivals are all real flat metrics,
+with no integrality or rationality assumed. Only the middle column
+supplies the volume in addition to the entries.
+\[
+\begin{array}{lrrr}
+\toprule
+&\text{Finitely many}&\text{Three with volume}&\text{Three alone}\\
+\midrule
+\text{Group 422, determinant }682^2&29&29&67\\
+\text{Group 459, determinant }886^2&35&29&53\\
+\text{Separated Eisenstein family}&29&29&41\\
+\bottomrule
+\end{array}
+\]
+In each case the final three classes are mutually isospectral.
+\end{thm}
+
+The volume of the torus is $(\det G)^{-1/2}$. Supplying it is the
+same as supplying $\det G$, and a rival of smaller determinant is a
+larger torus. In the third column the entries alone leave only the
+three members, which have equal volume, so they determine the volume
+too. Explicit real metrics attain the lower bounds. For group 422 our
+equal-volume witness at entry 28 is irrational (Section~\ref{case682}).
+For group 459 there is a rational one (Section~\ref{case886end}). The
+third row is the closed family $\alpha\ge128\beta$, $\beta\ge128\gamma$,
+$\gamma>0$ of Section~\ref{regime}, equality included.
+
+Every count includes both signs of a nonzero vector. In particular
+observations $2j-1$ and $2j$ carry exactly the same information.
+A list stopping inside a shell of equal squared lengths gives only
+a lower bound on the size of that shell. None of the arguments
+below completes such a shell by assumption. For instance the first
+66 entries of group 422 end with the value 98, so they show at least
+one pair at 98. A rival with a second pair there is consistent with
+them. Entry 67, the value 100, makes the count at 98 exact (one pair)
+and excludes that rival (Section~\ref{receipt}).
+
+\pg
+\section{How the proofs fit together}
+
+We use three independent descriptions of the inputs. They
+establish equality of entire series. A separate construction then
+starts from just a short scalar list and finds every possible rival.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Source of equality}&\text{Triples}&\text{Matrices}\\
+\midrule
+\text{Graphs over the Eisenstein integers}&472&1,416\\
+\text{Two Conway--Sloane pairs with a common member}&3&9\\
+\text{Weight-two theta series}&2&6\\
+\bottomrule
+\end{array}
+\]
+
+\op{For the uniform bound} Sections~\ref{models}--\ref{two} give
+the identities. Sections~\ref{basis}--\ref{receipt} give a complete
+finite proof of Theorem~\ref{main}, including the counterexample
+at 66. The calculation uses only exact arithmetic. A run of
+\prog{register} covers the register, and \prog{exceptional} checks
+the two modular identities. The examples are indexed by the
+\emph{least} ID in each triple. All IDs are zero based.
+
+\op{For the individual bounds} Sections~\ref{earlier}--\ref{case886end}
+give the first two rows of Theorem~\ref{stages}, with \prog{hearing}.
+The last row starts at Section~\ref{regime}. A direct geometric
+argument reduces a real inverse problem to one scalar product.
+The small table programs \prog{early} and \prog{short} verify
+every case symbolically. No assumption about integrality of the
+rival occurs in any of these arguments.
+
+\op{For the placement question} Once there are precisely three
+classes, a different issue arises. Each pair might have representatives
+with a small intersection index. Can the three choices coexist?
+The companion~\cite{places} answers this for the examples here.
+
+\op{Relation to prior work} We use the matrices in~\cite{register}
+and the graph construction in~\cite{exact,indec}. The proof of
+Theorem~\ref{main} needs neither an earlier completeness theorem
+nor any presumption that the recorded groups have the right size.
+It uses the recorded edges only to specify which inputs to test.
+
+\pg
+\section{Three graphs with one list}\label{models}
+
+Let $\omega^2=\omega-1$ with positive imaginary part. Write
+$\E=\Z[\omega]$ and use coordinates in the basis $1,\omega$.
+For $u,v\in\E$ put
+\[
+ A=|u|^2,\qquad B=2\operatorname{Re}(\bar u v),\qquad C=|v|^2.
+\]
+Here $|x+y\omega|^2=x^2+xy+y^2$. For any $a,c>0$ and $ac>b^2$ use
+the squared length $aA+bB+cC$. Take $L_i$ given by
+$v\equiv T_i u\bmod 3$ for
+\[
+ T_0=\m{0&1\\-1&0},\quad
+ T_1=\m{1&1\\1&0},\quad
+ T_2=\m{-1&1\\1&0}.
+\]
+These are the three graphs of~\cite[\S2]{exact}. They have the
+same multiset of triples $(A,B,C)$, as the following proof recalls.
+
+\begin{lemma}\label{graphs}
+For a fixed trace in $\F$, the six operators on $\F^2$ with that
+trace and irreducible characteristic polynomial form a single orbit
+under conjugation by the symmetries of $\E$. Their graphs contain
+every ordered basis $(u,v)$ of $\F^2$ exactly once.
+\end{lemma}
+\begin{proof}
+There is just one monic irreducible quadratic for each trace,
+with determinants $1,2,2$ for traces $0,1,-1$. Given a basis $u,v$,
+the polynomial specifies a unique operator sending $u$ to $v$
+by prescribing the value on $v$. This gives $48/8=6$ operators.
+Multiplication by $\omega$ and conjugation act on the three
+nonisotropic projective lines for the norm modulo three by a
+three-cycle and a transposition. They fix the fourth line.
+Any operator commuting with an irreducible one and preserving
+that line is scalar, since a vector in the line and its image
+form a basis. Thus the six symmetries modulo $\pm1$ act freely.
+\end{proof}
+
+Sum the six translated lattice indicators. On residues the sum is
+six at zero, one on ordered bases and zero elsewhere, independently
+of the trace. The simultaneous symmetries on $u,v$ preserve each
+of $A,B,C$. Summing on each finite set with fixed labels proves
+the assertion, including any repetitions.
+
+\pg
+\section{Matching 472 groups to graphs}\label{graphcheck}
+
+We spell out the normalization, since a factor of two changes
+every reported squared length. Let
+\[
+ H=\m{2&1\\1&2},\quad
+ M=\m{a&b\\b&c},\quad
+ D_i=\m{I&0\\ T_i&3I},\qquad
+ F_i=D_i^t(M\otimes H)D_i .
+\]
+Here $I$ has size two. The columns of $D_i$ form an integral basis
+of the graph lattice in $\E^2$. Thus
+\[
+ F_i[x]=2(aA+bB+cC),\qquad
+ \det F_i=27^2(ac-b^2)^2.
+\]
+In the \emph{register} the reported matrix represents the squared
+length as written, so we match to $F_i$. Later we use $F_i/2$
+to keep the short labels small.
+
+\op{Finding a model} Given the common determinant $(27d)^2$,
+try integer parameters with $ac-b^2=d$, $0<2b<a<c$ and
+$\gcd(a,b,c)=1$. Only $3\le a\le\sqrt{4d/3}$ need be tried
+in this search. We use the predicted first value
+$2\min(9a,a+c-b)$ and nine computed pairs of lengths as cheap
+ways to suggest a model. Even an incomplete suggestion procedure
+would suffice. What matters is the following positive certificate.
+
+\op{Checking a model} For the three literal matrices $G$ in the
+group, the program exhibits three distinct indices $i$ and
+integer matrices $U$ with
+\[
+           |\det U|=1,\qquad U^t F_i U=G .
+\]
+This succeeds for 472 groups and 1,416 matrices.
+For instance the group beginning at ID 751 has $d=14$ and a
+seed $(3,1,5)$. The groups 3480 and 3483 have seeds $(3,1,64)$
+and $(6,2,129)$. They will require special care in the inverse
+argument.
+
+To find $U$ choose the columns in order. In $F_i$ column $j$ has
+squared length $G_{jj}$. Keep only vectors with the prescribed
+pairings against all previous columns. Section~\ref{basis} gives
+an integer enumeration for every such ellipsoid.
+
+\pg
+\section{Three overlaps of two pairs}\label{cs}
+
+Let $w$ be a positive four-tuple. With $\sigma=\pm1$ put
+\[
+ S_0=\m{0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0},
+ \qquad B_\sigma=S_0+3\sigma I .
+\]
+Use the rows of $B_\sigma$ as a basis and squared length
+$\sum_j w_j x_j^2/6$ in the coordinate frame. The two signs
+are the Conway--Sloane pair~\cite[Theorem 1]{CS}, with a common
+rescaling. The following tuples are used in pairs.
+\[
+\begin{array}{rrrr}
+\toprule
+\text{First ID}&\det G&w&w'\\
+\midrule
+4918&846400 &(1,10,46,115)&(2,5,23,230)\\
+4921&2238016&(1,22,34,187)&(2,11,17,374)\\
+4924&2119936&(1,28,52,91)&(4,7,13,364)\\
+\bottomrule
+\end{array}
+\]
+For each row, column enumeration matches the two signs at $w$
+to two stored matrices and the two signs at $w'$ to two others
+with one in common. We check the congruences to
+$B_\sigma\diag(w) B_\sigma^t/6$ and the analogous matrix at $w'$.
+
+\op{A direct sign rule} Since $B_\sigma B_\sigma^t=12I$, an
+integer column $x$ belongs to the row lattice exactly when
+$B_\sigma x=0\bmod 12$. Its four entries have the same parity.
+Modulo three the kernel consists of
+$(v-u,u,v,-u-v)$. At least one entry vanishes in $\F$.
+Choose the first such coordinate $j$ and negate it, giving $y$.
+The condition modulo three is unchanged. Modulo four we have
+\[
+           B_{-\sigma}y\equiv 2x-2x_j\mathbf1\equiv0,
+\]
+since $B_{-\sigma}$ has odd entries and
+$B_{-\sigma}-B_\sigma=-6\sigma I$. The same coordinate is chosen
+on the return trip. This involution preserves every coordinate
+square. Thus matching the common member of the pairs gives
+equality of the three full lists. No classification of all possible
+overlaps is used here.
+
+\pg
+\section{The two remaining triples}\label{two}
+
+Here are the literal matrices for IDs 422--424 and 459--461.
+In each line the order is increasing ID. Denote the line by the
+positive square root $m$ of the determinant.
+\begin{align*}
+ m&=682\\[-3pt]
+ &\hspace{-1.0em}
+ \m{\row{22&7&-4&-9\\7&26&-5&-6\\-4&-5&30&-7\\-9&-6&-7&38}}\quad
+ \m{\row{22&1&4&7\\1&26&9&-4\\4&9&30&1\\7&-4&1&34}}\quad
+ \m{\row{22&-9&-3&-1\\-9&26&-7&-6\\-3&-7&34&15\\-1&-6&15&38}}\\[6pt]
+ m&=886\\[-3pt]
+ &\hspace{-1.0em}
+ \m{\row{22&1&-1&6\\1&26&-10&1\\-1&-10&38&1\\6&1&1&42}}\quad
+ \m{\row{22&5&10&1\\5&26&9&10\\10&9&42&-5\\1&10&-5&46}}\quad
+ \m{\row{22&-2&9&5\\-2&26&-1&-11\\9&-1&38&-1\\5&-11&-1&46}} .
+\end{align*}
+Every $G$ here has even diagonal. Let $J_s$ have
+anti-diagonal $(-1,s,-s,1)$ and zeros elsewhere. Directly
+\[
+  J_s^t(mG^{-1})J_s=G,\qquad
+  s=(-1,1,-1)\ \text{or}\ (1,-1,1)
+\]
+respectively. In particular $mG^{-1}$ is even integral.
+
+Use the classical theta transformation theorem and zero count
+in~\cite[\S3.2 and pp.~11--12]{Zagier}. The series
+$\sum_x q^{G[x]/2}$ is a holomorphic form of weight two on
+$\Gamma_0(m)$ with trivial character, since the determinant is
+a square. A nonzero difference has order at infinity at most
+\[
+        \frac{2}{12}[\mathrm{SL}_2(\Z):\Gamma_0(m)]
+        =\frac16\prod_{p\mid m}(p+1).
+\]
+Indeed $m$ is squarefree and the cosets are counted by the
+projective lines modulo its prime divisors. Both series are
+holomorphic at all cusps, and infinity has width one.
+
+For $m=682$ the bound is 192. For $m=886$ it is 222.
+The program \prog{exceptional} counts all coefficients from
+zero through these bounds by integral ellipsoids, finding identical
+arrays within each row, with sums 1,073 and 1,101 respectively.
+The coefficient of $q^n$ counts the $x$ with $G[x]=2n$, both signs
+and $x=0$ included, so the arrays cover all $G[x]\le384$ and
+$G[x]\le444$. This proves both identities. Only this step uses modular forms.
+
+\pg
+\section{Building a basis from short vectors}\label{basis}
+
+For the inverse problem, count pairs $\{x,-x\}$. Write $T$ for
+the last observed value and $c(q)$ for the required number of
+pairs at $q$, taking half the observed count rounded up. We
+know exact counts for all $q<T$, including zero counts between
+observations. We require at least $c(T)$ pairs at $T$.
+
+Take a shortest nonzero vector, then always choose a shortest
+vector outside the real span so far, allowing ties. All references
+to the size of a vector in this section mean squared length.
+
+\begin{lemma}\label{primitive}
+In rank four this procedure gives a lattice basis if the minimum
+has fewer than twelve pairs.
+\end{lemma}
+\begin{proof}
+Suppose a vector in the lattice and in the span of the first $j$
+choices does not belong to their integer span. Express it in
+those choices of sizes $r_1\le\cdots\le r_j$. Round each coefficient
+independently to the two adjacent integers with its original mean,
+and subtract the combination. The expected squared length is
+at most $\sum_i r_i/4$, by independence and the variance bound
+$1/4$. A result strictly smaller than $r_j$ lies in the preceding
+span, which by induction is already saturated. This contradicts
+the original choice of vector.
+
+Equality could matter only at $j=4$ with all $r_i$ equal. Every
+coefficient would then be a half-integer modulo one, and all
+sixteen signed half-sums would have the minimum size. They give
+eight pairs distinct from the four starting pairs.
+\end{proof}
+
+\op{Counting in an integral ellipsoid} For an integral Gram
+$F=\left(\begin{smallmatrix}p&w^t\\w&C\end{smallmatrix}\right)$
+and integer $k,z$ use
+\[
+ p F[(k,z)]=(pk+w^t z)^2+(pC-ww^t)[z].
+\]
+Recurse on the tail with the bound multiplied by $p$.
+For each tail the remaining interval of integers is given by
+integer square root and division. Taking the last nonzero
+coordinate positive selects one representative of each pair.
+This is \texttt{ball} in \prog{hearing}. It also includes zero.
+
+\pg
+\section{The extension rule}\label{extend}
+
+Let $F$ be a Gram of the first $j-1$ basis vectors $e_i$,
+and let $n(q)$ count the pairs already in their span. In every
+case needed here we find a deficit strictly below $T$.
+Put
+\[
+             d=\min\{q<T:n(q)<c(q)\}.
+\]
+By saturation the next vector $W$ has size $d$. To extend $F$
+we need its products $g_i=\langle W,e_i\rangle$.
+Both $W\pm e_i$ lie outside the span, so
+\[
+ d\le d+r_i-2|g_i|\le d+r_i,\qquad r_i=F_{ii}.
+\]
+If the middle quantity is at most $T$, it is a listed value $q$.
+All listed numbers are even integers in the register normalization.
+Thus $g_i$ is one of $\pm(d+r_i-q)/2$. This argument deduces
+integrality one entry at a time. If $d+r_i>T$ we also allow
+the open interval
+\[
+                    |2g_i|<d+r_i-T .                      \tag{A}
+\]
+
+\op{A finite row} Take all combinations of the fixed choices
+modulo negation of the entire new column. Discard a row if its
+enlarged Gram fails positive definiteness. Enumerate the pairs
+through $T$. Reject if a vector involving $W$ has size below $d$,
+or any count below $T$ exceeds its prescribed value. At rank
+four require every prescribed value with the convention at $T$.
+
+\op{Early rejections} A new vector $W+z$ with $z$ in the old
+lattice represents a new pair, different for every $z$. Thus
+one can immediately charge the counts for $W$ and $W\pm e_i$
+to the available multiplicities at values below $T$. The program
+also tests the smaller of $W\pm z$ for $0<F[z]\le T-d$,
+charging both when tied. A failed test discards the row.
+These optional checks only detect necessary conditions. The
+ellipsoid test is still performed on every retained fixed row.
+
+Ties between basis choices cause no difficulty. We keep every
+extension that passes these tests, even if its lattice will occur
+again with another ordered basis.
+
+\pg
+\section{The two continuous cases}\label{continuous}
+
+For the first 67 entries, only two groups admit a slot of
+type~(A) in a surviving partial Gram. Its indices are $(3,4)$
+and $(4,3)$. The two relevant diagonals and cutoffs are
+\[
+\begin{array}{rrrrrr}
+\toprule
+\text{First ID}&r_1&r_2&r_3&d&T\\
+\midrule
+3480&54&54&132&136&244\\
+3483&108&108&266&274&490\\
+\bottomrule
+\end{array}
+\]
+In particular each of the two $g_1,g_2$ is fixed once its
+shift has been chosen.
+
+\begin{lemma}\label{projection}
+Write $P$ for the squared length of the orthogonal projection of
+$W$ into the old span. Then $4P\le\sum_i r_i$. If
+$4d-\sum_i r_i>T$, every new pair of size at most $T$ is
+represented by $W+z$ with $F[z]\le4T$.
+\end{lemma}
+\begin{proof}
+Subtracting any old vector from $W$ cannot shorten it. Thus the
+projection is no further from zero than from any old vector.
+Round that projection as in Lemma~\ref{primitive}. For $mW+z$
+the perpendicular contribution is $m^2(d-P)$, excluding
+$|m|\ge2$ under the hypothesis. Choose $m=1$ up to sign. Now
+$\sqrt{F[z]}\le\sqrt T+\sqrt d\le2\sqrt T$.
+\end{proof}
+
+The hypothesis holds on both rows. Write $g=(g_1,g_2,0)$.
+At $z_3=0$ charge $d+F[z]+2g^t z$ as a fixed size, including
+$z=0$. For $z_3\ne0$ count the vector as possibly useful only if
+\[
+           d+F[z]+2g^tz-|z_3|(d+r_3-T)<T .
+\]
+This lower endpoint is open. Even allowing all useful vectors
+simultaneously gives too few. For \emph{each} group 72 of 108
+choices have an excess among fixed sizes. The other 36 lack eight
+pairs each. Six have no possible new vector, 24 have one and
+six have two. Thus no open interval contributes a solution.
+
+\pg
+\section{The calculation and sharpness}\label{receipt}
+
+The following instructions reproduce the finite part of the
+proof without a database of intermediate decisions.
+\begin{enumerate}
+\item Concatenate the matrices in the ten files of~\cite{register}
+in order, starting at ID zero. Read their unordered edges.
+Every connected component is complete. Take the 477 components
+of size three. Check positivity and evenness, and check that the
+three matrices are pairwise inequivalent by the column test of
+Section~\ref{graphcheck}. Check their three lists of 34 pairs agree.
+Take the first 33 pairs and one occurrence from pair 34.
+\item Start each case with the one-entry Gram of its minimum.
+The numbers of groups with one, three and four pairs at their
+minimum are $473,3,1$. Thus Lemma~\ref{primitive} always applies.
+Perform Section~\ref{extend} with Section~\ref{continuous}
+whenever required. Check the existence of $d<T$ at every step.
+\item The totals of retained Grams in ranks two, three and four
+are respectively $1442$, $1808$, $1566$. For every final Gram
+find a unimodular congruence to exactly one of the three inputs.
+For each group all three inputs occur.
+\end{enumerate}
+The argument covers every real rival. The computations in
+Sections~\ref{models}--\ref{two} also show why all three answers
+persist on giving any number of further entries.
+
+\op{The last rival} For group 422 take
+\[
+          \m{22&-9&-3&-4\\-9&26&-7&-3\\-3&-7&34&15\\-4&-3&15&38}.
+\]
+Its determinant is $465028$ instead of $465124$. The common
+first 33 pairs are
+\[
+\begin{array}{rrrrrrrrrrr}
+22&26&30&34&38&42&44&46&50&52&54\\
+58&60&62&62&66&66&66&68&70&74&76\\
+78&78&82&84&86&88&90&90&92&94&98
+\end{array}
+\]
+and entry 67 is another 98, against 100 for the triple. This is
+a direct ellipsoid test. Together with the distinct-list counts
+on page 2 it proves Theorem~\ref{main}.
+
+\pg
+\section{Stopping at an earlier entry}\label{earlier}
+
+For the first two rows of Theorem~\ref{stages}, the earlier
+cutoffs leave more scope for nonintegral inner products. The
+following calculation treats them as real variables.
+
+\op{Inputs} As before list one value per pair. At entry 29 include
+the fifteenth value, with no upper bound on its multiplicity.
+\[
+\begin{array}{r|rrrrrrrrrrrrrrr}
+682&22&26&30&34&38&42&44&46&50&52&54&58&60&62&62\\
+886&22&26&38&42&44&46&50&52&58&62&66&66&66&70&76
+\end{array}
+\]
+For the additional test at entry 35 in the second row append
+three copies of 78. The number of pairs required at the final
+value is respectively two, one and three.
+
+\op{Up to rank three} Apply the extension rule, keeping each
+choice of shifts allowed by its size, with one sign for the new
+vector. There is no open slot through rank three.
+At each intermediate step reject only for an excess below $T$,
+a new value below $d$ or failure of positive definiteness.
+There are six and 176 choices in ranks two and three respectively
+in the first row, and three and 20 in either test on the second.
+The diagonals on reaching rank four must be as follows.
+\[
+\begin{array}{rccc}
+\toprule
+ m&(r_1,r_2)&r_3&d\\
+\midrule
+682&(22,26)&30&34,38,42,44\\
+   &(22,26)&34&38,42,44\\
+886&(22,26)&38&42,44,46\\
+   &(22,26)&42&44,46,52\\
+\bottomrule
+\end{array}
+\]
+
+\op{At rank four} Use every fixed product suggested by a shorter
+shift and the open option~(A) whenever available. To fix the
+sign of $W$ take the first nonzero \emph{fixed} product negative.
+If all fixed products vanish impose no sign restriction. Place
+a real variable in each open slot. We must consider the entire
+open box, even when a completion at an integer point
+has already been found.
+
+\pg
+\section{All functions that can affect a count}\label{affine}
+
+Let $F$ be the old rank-three Gram. Lemma~\ref{projection} gives
+$P\le (r_1+r_2+r_3)/4$. For any vector $jW+z$ with squared
+length at most $T$ and $j>0$,
+\[
+ j^2(d-P)\le T,\qquad
+ \sqrt{F[z]}\le j\sqrt P+\sqrt{T-j^2(d-P)} .
+\]
+The diagonals above imply $j=1$ or $2$, with $2$ possible only
+in the first test at $d=34$. The bound $F[z]\le154$ suffices
+throughout. For $m=682$ and $j=1$ the right side is at most
+$\sqrt{20.5}+\sqrt{48.5}$. For $j=2$ it is at most
+$2\sqrt{19.5}+\sqrt{4}$. For $m=886$ it is at most
+$\sqrt{22.5}+\sqrt{58.5}$.
+
+Enumerate through 154 in $F$ once. Take both signs of nonzero $z$.
+The new sizes are the affine functions
+\[
+                    j^2d+F[z]+2j g^tz .
+\]
+At $z=0$ charge $d$ once, since $4d>T$. It is safe to include
+unnecessary directions. The enumeration must be complete only
+at parameters corresponding to actual shortest extensions.
+
+\op{Subtracting constants} Subtract the old counts, then the
+numbers of constant functions at each value. At $T$ replace any
+negative remaining requirement by zero. Below $T$ any excess
+discards the box. For a remaining function $b+v^tx$ on
+$|x_i|<w_i$, let $\rho=\sum |v_i|w_i$. Its range is the open
+interval of radius $\rho$ about $b$. Omit it if $b-\rho\ge T$.
+Reject the box if $b+\rho\le d$. For every missing size $q$ we
+need at least as many functions with $|b-q|<\rho$ as its remaining
+requirement. Repeated functions count separately.
+
+Only zero, one or two free products survive these tests. The next
+page gives the complete decision for each surviving box.
+
+\pg
+\section{Deciding the boxes}\label{boxes}
+
+With one free product, choose a missing size with as few possible
+functions as possible. Set each one in turn equal to this size
+and test all counts at the resulting point. If no size is missing,
+every remaining function must be at least $T$. Intersect these
+linear inequalities with the open interval. Any surviving interval
+of positive length will be checked on its closure.
+
+With two free products there is always a missing size. Choose it
+as above and parametrize each possible line $v^t x=q-b$.
+For example take a rational point on the line and direction
+$(v_2,-v_1)$. Charge every function constant along the line.
+This either gives an excess or leaves at least one missing size,
+as checked for every line. Solve for that size in each of the
+other functions. Test all counts and the original box at each
+resulting point. These tests include coincidences of any number
+of functions. No untested line remains.
+
+\op{Reproduction table} Below $k$ counts positive entries.
+In each column read the four numbers by number of open products,
+starting at zero. The third column is measured just after the
+constant and range tests.
+\[
+\begin{array}{crrr}
+\toprule
+ (m,k)&\text{Rows tried}&\text{Remaining}&\text{Point outputs}\\
+\midrule
+ (682,29)&577888,49728,1434,30&185,303,38,0&185,17,0,0\\
+ (886,29)&33400,2004,10,0&10,14,0,0&10,3,0,0\\
+ (886,35)&37300,1894,0,0&7,9,0,0&7,1,0,0\\
+\bottomrule
+\end{array}
+\]
+There are also two intervals in the middle row. Three of the
+thirteen point outputs of that row occur on their closures, so that
+row has ten isolated points and two intervals. The first two columns
+count rows of this particular procedure. They depend on the order of
+enumeration and on which optional early rejections are used, so
+another correct program may try a different number of rows. The
+point outputs, the intervals and the final classes do not.
+
+Every point output has integral products. Test positive
+definiteness and count the first $k$ entries anew in its actual
+Gram. At equal determinant test isometry by the column method.
+One can reproduce the table by \prog{hearing}. Its input is just
+the six matrices, the two lines on page~\pageref{earlier} and
+the additional three copies of 78.
+
+\pg
+\section{The 202 classes at determinant label 682}\label{case682}
+
+At entry 29 we have 202 inequivalent classes, with no volume
+supplied. Each successive minimum is attained by a unique pair,
+since all four occur below 62. In the bases of the enumeration an
+isometry must therefore be a sign change. The distribution by the
+last two diagonal entries is particularly short.
+\[
+\begin{array}{crrrrr}
+\toprule
+(r_3,d)&(30,34)&(30,38)&(30,42)&(34,38)&(34,42)\\
+\midrule
+\text{Classes}&98&56&24&21&3\\
+\bottomrule
+\end{array}
+\]
+Exactly the three members of Section~\ref{two} have determinant
+$682^2$. Keeping every class, we can locate the first failure of
+each rival by direct counting. Here are the numbers lost at all
+entries where the count falls.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+k&31&33&35&37&39&41&43&49&55&65&67\\
+\hline
+\text{Lost}&101&31&25&16&4&4&8&6&2&1&1
+\end{array}
+\]
+There are 199 losses. The last matrix to go is the one on
+page~\pageref{receipt}.
+
+\op{Why 28 leave a continuous choice}
+Consider
+\[
+ B(t)=\m{22&-1&-9&-8\\-1&26&2&t\\-9&2&30&-7\\-8&t&-7&38},
+                       \qquad -1\le t\le0 .
+\]
+Both endpoints are positive definite. Their pairs strictly below
+62, retaining the actual integer vectors and their sizes, coincide.
+They give the first thirteen pairs in the row on
+page~\pageref{earlier}. At 62 exactly one pair is common, represented
+by $(1,1,1,0)$. These statements require only two short ellipsoids.
+Every vector has affine size on the segment. Hence at an interior
+point exactly one pair occurs at 62, and entry 29 is larger.
+
+The endpoint determinants are 465028 and 465309. Thus there
+are continuously many inequivalent choices, and an interior
+one has determinant $682^2=465124$. This proves both lower
+bounds at once. Explicitly $\det B(t)=465309-298t-579t^2$, and the
+equal-volume point is $t=-(298+\sqrt{517264})/1158\approx-0.878$.
+Since $719^2<517264<720^2$ this witness is irrational.
+Theorem~\ref{stages} concerns real metrics, and we make no claim
+about rational rivals at entry 28 for this group.
+
+\pg
+\section{Two intervals for the second triple}\label{case886}
+
+At entry 29 in the row $m=886$, the two intervals from the
+calculation have the following closures.
+\[
+\begin{aligned}
+ J(t)&=\m{22&-5&-6&0\\-5&26&11&-10\\-6&11&42&t\\0&-10&t&44},
+             &&-5\le t\le-3,\\[4pt]
+ K(t)&=\m{22&-1&-1&-6\\-1&26&10&1\\-1&10&38&t\\-6&1&t&42},
+             &&-2\le t\le2 .
+\end{aligned}
+\]
+Here too the labels strictly below 76 agree at the two ends of
+each interval, and at least one fixed pair gives 76. This proves
+inclusion of the entire closed intervals. Three point outputs
+belong to their endpoints. The other ten are isolated classes.
+
+\op{Identifying the parameter} The successive minima on the first
+interval are $22,26,42,44$, on the second $22,26,38,42$. For
+example the pair of size 38 for $J$ lies in the span of the first
+two basis vectors. The four minima in each case are represented
+by the ordered basis, uniquely up to signs. The fixed nonzero
+products connect all four basis vectors. An isometry within either
+interval therefore changes all signs together or none. It preserves
+$t$. A point output could be congruent to a member of an interval
+only at integral $t$ by integrality of the products. These comparisons
+are included in \prog{hearing}.
+
+\op{Adding the volume} The determinant of $J$ is concave, with
+endpoint values 800309 and 800581, both above $886^2$. Directly
+\[
+             \det K(t)-886^2=(t+1)(1201-571t).
+\]
+The only root in the interval is $-1$. Two isolated points have
+this determinant too. The three classes are precisely the second
+row of Section~\ref{two}, as one verifies by the column test.
+
+\pg
+\section{Two ways to finish the second triple}\label{case886end}
+
+The other determinant root has a use. At $t=1201/571$ the matrix
+$K(t)$ is still positive definite. Multiplying the Gram by 571
+gives an integral ellipsoid test. The first fourteen pairs agree
+with the list for $m=886$. The next entry is
+\[
+                 80-2\cdot1201/571<76 .
+\]
+This is an equal-volume rival at entry 28. In particular the
+lower bound for recovery with volume is sharp even among
+rational metrics.
+
+\op{Finiteness without volume} On $-1\le t\le1$ the family $K(t)$
+even gives the first 34 entries. At the two ends the labels below
+78 agree and two fixed pairs of size 78 occur. Applying the
+earlier affine argument proves this assertion on the entire
+interval. The determinant varies, so there are infinitely many
+isometry classes. Entry 35 requires a third pair of size 78.
+The last row of the table on page~\pageref{boxes} gives precisely
+eight inequivalent classes and no interval.
+
+\op{The last five losses} One of these eight first disagrees at
+entry 37, three at entry 39 and one at entry 53. The last is
+\[
+             \m{22&-2&-1&-9\\-2&26&-7&-1\\-1&-7&38&2\\-9&-1&2&42}.
+\]
+It has determinant 780388. It gives 94 instead of 98 at
+entry 53. These tests use exact integer counts with the
+multiplicities of the last shell retained.
+
+This proves the first two rows of Theorem~\ref{stages}.
+There is a distinction even at these small numbers. At entry
+29 both triples are recoverable with volume. For the first
+triple, volume selects three points from a finite set. For the
+second, it singles out a point on one interval as well as two
+isolated points. We now vary the target itself continuously.
+
+\pg
+\section{Three graphs with varying weights}\label{regime}
+
+Return to $L_i$ of Section~\ref{models}. Here we use
+\[
+      Q=\alpha S+\beta B+\gamma C,\qquad S=A+C,\qquad
+      \alpha\ge128\beta,\quad\beta\ge128\gamma,\quad\gamma>0.
+\]
+All three parameters are real. In particular we can take
+$(\alpha,\beta,\gamma)=(R^2,R,1)$ for any $R\ge128$.
+By Lemma~\ref{graphs} the full lists agree.
+Here is the short part of any of them. Each combination in
+the table represents one antipodal pair.
+\[
+\begin{array}{ccl}
+\toprule
+ S&(A,C)&B\\
+\midrule
+ 2&(1,1)&-1,1\\
+ 4&(1,3),(3,1)&-3,0,3\\
+ 5&(1,4),(4,1)&-2,2\\
+ 7&(3,4),(4,3)&-6,0,6\\
+ 8&(1,7),(7,1)&-5,-4,4,5\\
+ 8&(4,4)&-4,4\\
+\bottomrule
+\end{array}
+\]
+This is immediate by listing both Eisenstein coordinates in the
+box $[-3,3]^2$ for $u$ and $v$.
+Indeed $|x+y\omega|^2\ge\frac34\max(x^2,y^2)$.
+The bounds $|B|,C\le S$ exclude all larger $S$ from this part.
+The rows are to be read in lexicographic order of $(S,B,C)$,
+merging rows with the same $S$. For example at $S=4$ the label
+$(3,-3,1)$ comes before $(1,-3,3)$.
+
+We start with only 25 entries. Thus we know all twelve pairs
+before $S=7$ and one occurrence of the next size
+$7\alpha-6\beta+3\gamma$. We allow an arbitrary real Gram
+for a rival. Whenever one of its vectors has one of these
+known sizes, assign that numerical label $(A,B,C)$ to the vector.
+No coordinates in a graph lattice are assumed for it.
+
+For a linear combination of table entries with integral
+coefficients of absolute sum at most twelve, the $B$ sum has
+absolute value at most 72 and the $C$ sum at most 84, both below
+128. Its sign is therefore given by the first nonzero coordinate
+in $(S,B,C)$.
+In particular an identity of such sizes holds label by label.
+
+\pg
+\section{A square and its neighbouring vectors}
+
+In estimates on this and the next two pages take $\alpha$
+as the unit of squared length. The sizes at $S=2,4,5$ are
+within $0.009,0.024,0.017$ of $S$, respectively.
+Write $X,Y$ for representatives of the first two pairs, with
+labels $(1,-1,1)$ and $(1,1,1)$. They are independent. The
+shortest vector is primitive, and a proper multiple would be
+too long. Both $X+Y$ and $X-Y$ must be at $S=4$. Neither can
+be a first pair and their sizes sum to $8+4\gamma/\alpha$.
+By the parallelogram law orient them so that
+\[
+     X+Y:(3,r,1),\qquad X-Y:(1,-r,3),\qquad r\in\{-3,0,3\}.
+\]
+Then $2\langle X,Y\rangle$ has label $(1,r,-1)$.
+The smaller eigenvalue of the two-vector Gram exceeds 1.96.
+The plane is primitive by rounding as in Lemma~\ref{primitive},
+and it has no other pair through $S=5$, since a coefficient
+vector of squared norm at least four costs more than 7.8.
+
+\op{Shifting the four remaining pairs at $S=4$}
+For a representative $V$ and either axis choose its sign $e$
+to give the shorter $V-e$. Its size is at most
+$Q(V)+Q(e)<6.04$ in these units. It remains outside the
+plane, so it has $S=4$ or 5. There is no tie at the average,
+which is near six. With $f$ the other signed axis use
+\begin{equation}\label{square}
+ Q(V)+Q(V-e-f)-Q(V-e)-Q(V-f)=2\langle e,f\rangle .
+\end{equation}
+If both shifts had $S=4$, the fourth corner would be within
+0.11 of four and would have $S=4$ too. All four $A$ entries
+would be odd while the right side has $A=\pm1$, impossible.
+
+No pair at $S=5$ can be reached twice. In fact, for a fixed
+representative $Z$, two shifts $Z-e,Z-f$ at $S=4$ would give
+a fourth size within 0.11 of three. Opposite shifts on one axis
+are also impossible by their average. Thus each of the four
+pairs at $S=4$ reaches exactly one at $S=5$, and all are used.
+
+\pg
+\section{A canonical choice of basis}
+
+The other shift joins two of the four pairs at $S=4$. This
+relation is mutual by the same average test. Take one such
+couple $V,V-e$. Then $W=V-f$ and $W'=V-e-f$ both have $S=5$,
+the latter by~\eqref{square}. In the $A$ coordinate of that
+identity the differences at four and five belong to
+$\{0,\pm2\}$ and $\{0,\pm3\}$. Their sum is $\pm1$, so both
+are nonzero. Choose $V$ with $A=1$. We obtain
+\[
+\begin{array}{c|rrrr}
+ &V&V-e&W&W'\\
+\hline
+ (A,B,C)&(1,p,3)&(3,p-r,1)&(1,\delta,4)&(4,\delta,1)
+\end{array}
+\]
+Indeed $1-3+4-1=1$ forces the signs of the two axes to agree.
+Negate $V$ if needed so $e,f$ are $X,Y$ in some order. Reducing
+the $B$ identity modulo three gives the same $\delta$ in the last
+two columns, since both values belong to $\{-2,2\}$.
+
+Call the two representatives $V,U$ in order of $\delta=2,-2$.
+Their $B$ values $p,q$ use the two elements left in $\{-3,0,3\}$
+on removing $-r$. Hence $q=r-p$. For each representative record
+the $B$ value of its axis $e$, writing $s,t\in\{-1,1\}$ respectively.
+We have 24 cases $(r,p,s,t)$.
+
+\op{Independence} Rounding in $X,Y,V$ leaves size below 2.1.
+Every vector that short is in the primitive plane, so the span
+of these three is saturated. The component of $V$ perpendicular
+to the plane has squared size at least
+\[
+               3.976-(1.04^2+0.54^2)/1.96>3
+\]
+by the two shifts, which bound the absolute scalar products
+by 1.04 and 0.54. If $U$ belongs to this span, its coefficient
+of $V$ must thus be $\pm1$. Up to sign $U=V+i e+j f$, and
+$1.96(i^2+j^2)\le 4(4.024)$ by the triangle inequality.
+
+\pg
+\section{The remaining product}\label{onefree}
+
+Consequently $|i|,|j|\le2$. The leading size of $V+i e+j f$
+is $4+2i^2+2j^2+2i+j$. The absolute error is less than
+$0.024+8(0.009)+2(0.057)+2(0.050)+4(0.0235)<0.41$. The terms
+bound in turn $Q(V)$, the two axes, $2\langle V,e\rangle$ and
+$2\langle V,f\rangle$ (through the sizes of $V-e$ and $V-f$) and
+$2\langle e,f\rangle$, which has label $(1,r,-1)$.
+Only $i=0,-1$ with $j=0$ give four. These are the two already
+paired directions, excluding $U$. Finally rounding in all four
+vectors leaves size below 3.1, so again the primitive plane
+absorbs the remainder. This proves they are a basis.
+
+Restore the original units. In the order $X,Y,V,U$ let $H$ be
+twice the Gram. Its diagonals are twice the known sizes and
+$H_{12}=r\beta-\gamma$. For $(Z,a,d,\delta)$ equal to
+$(V,p,s,2)$ or $(U,q,t,-2)$ the two shifts give
+\[
+  2\langle Z,e\rangle=2\alpha+(r+d)\beta+3\gamma,\qquad
+  2\langle Z,f\rangle=\alpha+(a-d-\delta)\beta .
+\]
+Here $e=X$ if $d=-1$ and $e=Y$ otherwise.
+Put $x=Q(V-U)-7\alpha$. Then
+\[
+ H_{34}=\alpha+r\beta+6\gamma-x,\qquad
+ Q(V+U-X-Y)=7\alpha+7\gamma-x.
+\]
+These two directions are new, since each uses both $V$ and $U$
+and all twelve earlier pairs have been identified. Thus
+\[
+                -6\beta+3\gamma\le x\le 6\beta+4\gamma .
+\]
+Only one product remains free, even for an arbitrary real rival.
+
+These coordinates also give uniqueness. The first two pairs
+and the choice of the $A=3$ diagonal fix $X,Y$ up to simultaneous
+sign. The shorter shifts then fix the couples, their representatives
+and their signs by the displayed labels. Hence different choices
+of $(r,p,s,t,x)$ cannot be isometric when they give the prefix.
+This argument will let us count whole intervals without a
+separate equivalence test.
+
+\pg
+\section{An exact list near seven}\label{seven}
+
+For each of the 24 matrices write $M$ for the coefficient of
+$\alpha$ in $H/2$. Check that $M-I$ has positive leading principal
+minors. In a row of $H$ write the entries as
+$a\alpha+b\beta+c\gamma+m x$. The same four-row calculation
+gives, in each row,
+\[
+        10\sum\big(128|b|+|c|+772|m|\big)<2\cdot128^2 .
+\]
+The perturbation in $H/2$ has absolute row sums below
+$\alpha/10$. Thus $Q[z]$ is between $0.9\alpha M[z]$
+and $1.1\alpha M[z]$ for nonzero $z$. In particular every
+matrix under consideration is positive definite and no
+$M[z]\ge8$ can affect the observations at seven.
+
+The form $M$ has integral values. Take one sign per nonzero
+vector in $[-2,2]^4$. This contains all pairs with $M[z]\le7$.
+Below seven we get exactly the earlier twelve pairs and labels.
+At seven, subtract $7\alpha$. The remaining offsets, with
+multiplicities, are
+\begin{itemize}
+\item $x,\ 7\gamma-x$,
+\item also $-s\beta+7\gamma-x$ if $s=t$,
+\item for each $(a,d,\delta)=(p,s,2),(q,t,-2)$ set
+$b=2a-2d-\delta$ and include
+$b\beta+4\gamma$ and ${(b-2r)\beta+3\gamma}$.
+\end{itemize}
+These small symbolic checks are \texttt{lower\_bound} and
+\texttt{front} in \prog{early}. They also verify that no label
+below seven involves $x$.
+
+\op{An example} For $(r,p,s,t)=(0,-3,-1,1)$ the four fixed
+offsets use $b=-6,6$. After the first two observations at seven,
+every $x$ from $-6\beta+4\gamma$ to $6\beta+3\gamma$ is still
+possible. To see a third pair at the required value $3\gamma$
+one of the two moving offsets has to equal it.
+
+\pg
+\section{Counting all remaining choices}\label{volume}
+
+The six target offsets in order are $u\beta+v\gamma$ with
+$(u,v)$ in $\{-6,0,6\}\times\{3,4\}$ in lexicographic order.
+At entry $23+2j$ we know the first $j$ of them. In the allowable
+interval of $x$ record both endpoints and all crossings of a
+moving offset with one of these $j$ values. Between events the
+outcome is constant: no moving offset equals one of the first $j$
+targets there, so the test depends only on the fixed offsets and on
+how many moving offsets lie below each target, which changes only
+at an event. Test all events and one midpoint per gap,
+sorting the actual offsets with repetitions. All event expressions
+are $y\beta+z\gamma$ with $z=3$ or 4, so these comparisons are
+independent of the parameters. Merge touching pieces. A limit
+of valid choices remains valid by continuity of ordered values.
+
+\op{The volume condition} By Section~\ref{graphcheck}, set
+\[
+       D(x)=\det H-729\big(\alpha(\alpha+\gamma)-\beta^2\big)^2 .
+\]
+This is a strictly concave quadratic in $x$. Its quadratic
+coefficient is minus the leading two by two minor of $H$.
+At an endpoint or an isolated value substitute $x=y\beta+z\gamma$,
+then $\alpha=U+128\beta$ and $\beta=V+128\gamma$.
+Expand as a homogeneous quartic in $U,V,\gamma$. In each sign
+test below either all coefficients vanish, or all nonzero ones
+have one sign with the coefficient of $\gamma^4$ nonzero. Hence
+the comparisons hold also at $U=0$ or $V=0$.
+
+Each nondegenerate interval $[a,b]$ has endpoints of the same
+strict sign. Positive ends give no root. When both are negative
+either $0$ or $4\gamma$ lies strictly inside with positive value,
+giving two roots, or the following quantity is negative.
+\[
+          2D\big((a+b)/2\big)-\big(D(a)+D(b)\big)/2 .
+\]
+This is the middle coefficient of $D((1-z)a+zb)$ in the basis
+$(1-z)^2,2z(1-z),z^2$. Its negativity therefore suffices.
+These are again the quartic tests just specified. They decide
+every interval, with no approximation to a root.
+
+\pg
+\section{What the volume buys}
+
+The following table gives the result. The first three columns
+of counts split the isolated points by the sign of $D$. The
+next three count closed intervals where $D$ stays negative,
+changes sign twice, or stays positive. The final column gives
+the number of classes with the prescribed volume.
+\[
+\begin{array}{r|rrr|rrr|r}
+\toprule
+k&-&0&+&-&\text{Twice}&+&\text{Equal}\\
+\midrule
+25&17&1&2&4&3&1&7\\
+27&14&2&0&2&1&1&4\\
+29&9&3&3&0&0&0&3\\
+31&8&3&3&0&0&0&3\\
+33&6&3&3&0&0&0&3\\
+35&6&3&3&0&0&0&3\\
+\bottomrule
+\end{array}
+\]
+For reproduction take $r,p=-3,0,3$, skipping $p=-r$,
+and both signs independently for $s,t$. Use the offsets on
+page~\pageref{seven}. For the determinant test the alternating sum
+over 24 permutations suffices. The full endpoint list, with the
+sign test used on each interval, is given by \prog{early}
+with \texttt{--json}.
+
+At entry 27 the interval of Section~\ref{seven} has negative ends
+and a positive value at $4\gamma$. This one interval alone gives
+continuously many choices at entry 28. Its two roots also
+explain why four choices can remain when the volume is known.
+One root is $x=3\gamma$, the graph lattice $L_0$
+(page~\pageref{final41}). The other root is therefore a rational
+function of $\alpha,\beta,\gamma$, and it lies between $4\gamma$
+and the right end $6\beta+3\gamma$. With the two isolated zeros
+these are the four classes. At entry 29 no interval remains. Exactly three classes have
+the right volume.
+
+\op{Survivors at 35} Each of the twelve survivors has
+$s=-1$, $t=1$. For each $(r,p)$ the two choices are
+\[
+          x=2r\beta+3\gamma\quad(\tau=0),\qquad
+          x=-2r\beta+4\gamma\quad(\tau=1).
+\]
+In particular the product in position $34$ of $H$ is now
+completely specified in each case.
+
+\pg
+\section{The forty-first entry}\label{final41}
+
+Write $z=(i,j,k,l)$ in our basis. In the last twelve cases
+\[
+ M[z]=2(i+k/2+l/4)^2+2(j+k/4+l/2)^2
+                         +\tfrac{27}{8}(k^2+l^2).
+\]
+No $M[z]\ge9$ can matter. Direct substitution gives just ten
+pairs at eight, represented by
+\begin{gather*}
+ 2X,\quad 2Y,\quad V+X,\quad V-2X,\quad U+Y,\quad U-2Y,\\
+ V+U-X,\quad V+U-Y,\quad V-U-X,\quad V-U+Y .
+\end{gather*}
+For each case the first offset at eight, written as the pair
+$(B,C)$ for $B\beta+C\gamma$, is
+\[
+\begin{array}{rr|rr}
+\toprule
+r&p&\tau=0&\tau=1\\
+\midrule
+-3&-3&(-8,7)&(-10,6)\\
+-3&0&(-5,1)&(-8,6)\\
+ 0&-3&(-5,1)&(-5,1)\\
+ 0&3&(-4,4)&(-4,4)\\
+ 3&0&(-8,1)&(-10,2)\\
+ 3&3&(-5,1)&(-8,2)\\
+\bottomrule
+\end{array}
+\]
+Only four cases start with $(-5,1)$. The three with $\tau=0$
+continue with $(-5,7),(-4,1)$. They give the three graph
+lattices. In the coordinates $(r,p,s,t;x)$ of
+page~\pageref{onefree} they are
+\[
+ L_0=(0,-3,-1,1;3\gamma),\quad L_1=(-3,0,-1,1;-6\beta+3\gamma),\quad
+ L_2=(3,3,-1,1;6\beta+3\gamma).
+\]
+To verify the identification choose $X,Y,V,U$ by
+their labels in the original graphs, trying both signs, and
+check the products and absolute coordinate determinant nine.
+The routine \texttt{mate\_bases} in \prog{short} finds a different
+one of these cases for each graph. They are inequivalent by the
+uniqueness on page~\pageref{onefree}.
+
+The fourth case $(0,-3,1)$ continues with $(-5,7),(-4,2)$.
+At $R=128$ the entry changes from 130561 to 130562.
+Thus 40 entries do not suffice and 41 do. Together with the
+preceding counts this proves Theorem~\ref{stages}.
+
+\pg
+\section{Checking the results}
+
+Run the programs in the archive from their directory with
+Python 3.11 or later. Only the standard library is used.
+For a first check of the lower bounds in the varying family try
+\begin{center}
+\texttt{python -I -B short.py}
+\end{center}
+This prints the numbers $12,4,3$ of candidates at entries 36, 37
+and 41, and both values at entry 41.
+Then \prog{early} verifies the interval and volume table and
+\prog{hearing} checks both individual rows of Section~\ref{two}.
+Run \prog{register} and \prog{exceptional} for the uniform
+theorem. The archive gives the exact data provenance and
+commands for more extensive output.
+
+\op{Assistance and review} AI systems assisted with the
+mathematics, programming, writing and internal checks.
+This edition has no independent human referee report.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83. \doi{10.1090/bull/1770}.
+\bibitem{register}
+bigjokker. \emph{Rank-four isospectral census: exact two-class
+fibres for 909 named spectra}. Register and preprint, version
+2026-12-11. \doi{10.5281/zenodo.25095734}.
+\bibitem{exact}
+bigjokker. \emph{Exactly three theta mates for a family of
+rank-four lattices}. Preprint, 2026. \doi{10.5281/zenodo.23853936}.
+\bibitem{indec}
+bigjokker. \emph{Indecomposable isospectral lattice triples in
+every dimension at least four}. Preprint, 2026.
+\doi{10.5281/zenodo.25068466}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane.
+\emph{Four-dimensional lattices with the same theta series}.
+Int. Math. Res. Not. 1992, no.~4, 93--96.
+\doi{10.1155/S1073792892000102}.
+\bibitem{Zagier}
+D. Zagier. \emph{Elliptic modular forms and their applications}.
+In \emph{The 1-2-3 of Modular Forms}, Springer, 2008.
+\doi{10.1007/978-3-540-74119-0}.
+\bibitem{places}
+bigjokker. \emph{Placing three isospectral lattices at once}.
+Companion note in this archive, \texttt{placing.pdf}.
+\end{thebibliography}
+\end{document}
