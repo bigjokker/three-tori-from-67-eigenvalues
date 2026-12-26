@@ -1,5 +1,7 @@
 # Three isospectral flat tori from 67 eigenvalues
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661421.svg)](https://doi.org/10.5281/zenodo.25661421)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 A listener hears a list of pitches, including repetitions. Which four-dimensional flat tori could have produced it? We start with 477 specific lists. For **each** of them the first 67 positive Laplace eigenvalues leave exactly three possible tori up to isometry. Those three agree on the entire spectrum. A fourth shape in one example agrees through entry 66.
